@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balaji Jewel Trends | Social Media Manager</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg: #0b1020;
+            --panel: #151d30;
+            --panel2: #1c2740;
+            --gold: #d8ad55;
+            --text: #f4f5f8;
+            --muted: #9ba8bd;
+            --border: #293650;
+            --green: #31c48d;
+            --red: #f36c75;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #10182a;
+            border-right: 1px solid var(--border);
+            padding: 24px 15px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .brand {
+            color: var(--gold);
+            font-size: 20px;
+            font-weight: 800;
+            padding: 8px 12px 28px;
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        .nav-label {
+            color: #71809a;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 15px 12px 8px;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-btn {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            color: #aab5c9;
+            text-align: left;
+            padding: 12px;
+            border-radius: 9px;
+            margin: 3px 0;
+            font-size: 13px;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            background: #26334c;
+            color: var(--gold);
+        }
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 25px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .topbar h1 {
+            font-size: 23px;
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .profile {
+            border: 1px solid var(--border);
+            padding: 10px 15px;
+            border-radius: 10px;
+            color: var(--gold);
+            font-size: 12px;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 19px;
+            margin-bottom: 18px;
+            min-width: 0;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .stat-value {
+            font-size: 27px;
+            font-weight: 800;
+            margin: 12px 0 5px;
+        }
+
+        .stat-note {
+            color: var(--green);
+            font-size: 11px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .section-title h2 {
+            font-size: 16px;
+        }
+
+        .btn {
+            background: var(--gold);
+            color: #151515;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .btn:hover {
+            opacity: .85;
+        }
+
+        .btn.secondary {
+            background: #293650;
+            color: white;
+        }
+
+        .btn.danger {
+            background: #542832;
+            color: #ff9da3;
+        }
+
+        .btn.success {
+            background: #174c3c;
+            color: #71e5b7;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            background: #0d1526;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 11px;
+            color: white;
+            outline: none;
+            font-size: 12px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold);
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .field {
+            margin-bottom: 13px;
+        }
+
+        .field label {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th,
+        td {
+            padding: 13px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        td {
+            color: #e3e8f1;
+        }
+
+        .status {
+            padding: 5px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            background: #293650;
+        }
+
+        .status.green {
+            color: #6ee7b7;
+            background: #153e34;
+        }
+
+        .status.yellow {
+            color: #f5ce79;
+            background: #46391d;
+        }
+
+        .status.red {
+            color: #ff9da3;
+            background: #49242d;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .social-card {
+            background: var(--panel2);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .social-card h3 {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .social-card p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+
+        .chart-bars {
+            height: 190px;
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            gap: 10px;
+            padding-top: 20px;
+        }
+
+        .bar-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .bar {
+            background: linear-gradient(180deg, #e8c36f, #9b7130);
+            border-radius: 6px 6px 0 0;
+            min-height: 5px;
+            max-width: 45px;
+            margin: auto;
+        }
+
+        .bar-item small {
+            display: block;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .day {
+            background: var(--panel2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 5px;
+            min-height: 100px;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .day strong {
+            display: block;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .day span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .empty {
+            color: var(--muted);
+            text-align: center;
+            padding: 25px;
+            font-size: 12px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #000b;
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 550px;
+            padding: 22px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .close {
+            background: none;
+            border: 0;
+            color: white;
+            font-size: 22px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #1c3e32;
+            border: 1px solid #31c48d;
+            color: white;
+            padding: 13px 18px;
+            border-radius: 9px;
+            display: none;
+            z-index: 100;
+            font-size: 12px;
+        }
+
+        .search {
+            max-width: 260px;
+        }
+
+        .ai-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr);
+            gap: 16px;
+        }
+
+        .preview-image {
+            width: 100%;
+            max-height: 380px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--panel2);
+        }
+
+        .approval-card {
+            display: grid;
+            grid-template-columns: minmax(180px, .7fr) minmax(0, 1.3fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        .research-output {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .growth-chart {
+            width: 100%;
+            min-height: 220px;
+            overflow: visible;
+        }
+
+        @media(max-width: 900px) {
+            .ai-layout,
+            .approval-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 1000px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 70px;
+                padding: 15px 7px;
+            }
+
+            .brand {
+                font-size: 0;
+                padding: 10px 5px 20px;
+            }
+
+            .brand:after {
+                content: "SMM";
+                font-size: 17px;
+            }
+
+            .brand small,
+            .nav-label {
+                display: none;
+            }
+
+            .nav-btn {
+                font-size: 0;
+                text-align: center;
+                padding: 13px 3px;
+            }
+
+            .nav-btn:after {
+                content: "•";
+                font-size: 20px;
+            }
+
+            .main {
+                margin-left: 70px;
+                width: calc(100% - 70px);
+                padding: 15px;
+            }
+
+            .social-grid,
+            .week-grid,
+            .form-grid,
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .card {
+                overflow-x: auto;
+            }
+        }
+
+        .grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .social-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .week-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .topbar h1 {
+            font-size: 17px;
+        }
+
+        @media(max-width: 400px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="brand">SOCIAL MEDIA MANAGER<small>BALAJI JEWEL TRENDS</small></div>
+
+            <div class="nav-label">SOCIAL MEDIA MANAGER</div>
+            <button class="nav-btn active" data-view="social" data-title="Social Accounts">🌐 Social Accounts</button>
+            <button class="nav-btn" data-view="content" data-title="AI Content Studio">✨ AI Content Studio</button>
+            <button class="nav-btn" data-view="researcher" data-title="AI Trend Researcher">🔍 AI Trend Researcher</button>
+            <button class="nav-btn" data-view="approvals" data-title="Approval Queue">✅ Approval Queue</button>
+            <button class="nav-btn" data-view="planner" data-title="Weekly Planner">📅 Weekly Planner</button>
+            <button class="nav-btn" data-view="whatsapp" data-title="WhatsApp Campaigns">💬 WhatsApp Campaigns</button>
+            <button class="nav-btn" data-view="growth" data-title="Growth & Sales">📈 Growth & Sales</button>
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <h1 id="page-title">Social Accounts</h1>
+                    <p>Manage your social media presence in one place.</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;position:relative;">
+                    <button class="btn secondary" id="notif-btn" onclick="toggleNotificationsPanel()" style="margin:0;">🔔 Alerts (<span id="notif-count">0</span>)</button>
+                    <div id="notif-panel" style="display:none;position:absolute;top:46px;right:0;width:340px;max-width:90vw;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;z-index:50;box-shadow:0 12px 30px rgba(0,0,0,0.45);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                            <strong style="color:var(--gold);font-size:13px;">Publish Notifications</strong>
+                            <button class="btn secondary" onclick="markNotificationsRead()" style="padding:4px 8px;font-size:11px;margin:0;">Mark all read</button>
+                        </div>
+                        <div id="notif-list" style="max-height:260px;overflow-y:auto;font-size:12px;color:var(--muted);">No notifications yet</div>
+                    </div>
+                    <div class="profile">ADMIN PANEL</div>
+                </div>
+            </header>
+
+            <!-- DASHBOARD -->
+            <section class="view" id="dashboard">
+
+                <div class="grid">
+                    <div class="card">
+                        <div class="stat-label">Total Products</div>
+                        <div class="stat-value" id="total-products">0</div>
+                        <div class="stat-note">Product inventory</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Total Customers</div>
+                        <div class="stat-value" id="total-customers">0</div>
+                        <div class="stat-note">Registered customers</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Total Orders</div>
+                        <div class="stat-value" id="total-orders">0</div>
+                        <div class="stat-note">All recorded orders</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Total Sales</div>
+                        <div class="stat-value" id="total-sales">₹0</div>
+                        <div class="stat-note">Recorded order value</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">
+                        <h2>Sales Overview</h2>
+                        <span class="status yellow">Demo Chart</span>
+                    </div>
+                    <div class="chart-bars" id="sales-chart"></div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">
+                        <h2>Recent Orders</h2>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-orders"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PRODUCTS -->
+            <section class="view" id="products">
+                <div class="card">
+                    <div class="section-title">
+                        <h2>Product Inventory</h2>
+                        <button class="btn" onclick="openProductForm()">+ Add Product</button>
+                    </div>
+                    <input class="search" id="product-search" placeholder="Search products..."
+                        oninput="renderProducts()">
+                    <br><br>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CUSTOMERS -->
+            <section class="view" id="customers">
+                <div class="card">
+                    <div class="section-title">
+                        <h2>Customer Management</h2>
+                        <button class="btn" onclick="openCustomerForm()">+ Add Customer</button>
+                    </div>
+                    <input class="search" id="customer-search" placeholder="Search customers..."
+                        oninput="renderCustomers()">
+                    <br><br>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer ID</th>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Date of Birth</th>
+                                    <th>WhatsApp Consent</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customer-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ORDERS -->
+            <section class="view" id="orders">
+                <div class="card">
+                    <div class="section-title">
+                        <h2>Order Management</h2>
+                        <button class="btn" onclick="openOrderForm()">+ Create Order</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="order-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SOCIAL ACCOUNTS -->
+            <section class="view active" id="social">
+                <div class="card">
+                    <div class="section-title">
+                        <h2>Social Media Accounts</h2>
+                    </div>
+                    <p style="color:var(--muted);font-size:12px;margin-bottom:20px">
+                        Manage your social media platform connection status.
+                    </p>
+                    <div class="social-grid" id="social-list"></div>
+                </div>
+            </section>
+
+            <!-- CONTENT STUDIO -->
+            <section class="view" id="content">
+                <div class="card">
+                    <div class="section-title">
+                        <h2>AI Content Studio</h2>
+                    </div>
+                    <div class="field">
+                        <label>Product Name</label>
+                        <input id="ai-product" placeholder="Example: Gold Necklace">
+                    </div>
+                    <div class="field">
+                        <label>Product Description</label>
+                        <textarea id="ai-description" placeholder="Enter product details..."></textarea>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Content Type</label>
+                            <select id="ai-type">
+                                <option>Instagram Caption</option>
+                                <option>Facebook Post</option>
+                                <option>WhatsApp Promotion</option>
+                                <option>YouTube Description</option>
+                                <option>LinkedIn Post</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Language</label>
+                            <select id="ai-language">
+                                <option>English</option>
+                                <option>Hindi</option>
+                                <option>Hinglish</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>AI Engine</label>
+                        <select id="ai-engine">
+                            <option value="auto">Auto (Claude / Gemini)</option>
+                            <option value="claude">Claude (Anthropic)</option>
+                            <option value="gemini">Gemini (Google)</option>
+                        </select>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Jewellery Image / Video (for Instagram & Facebook)</label>
+                            <input id="ai-media" type="file" accept="image/*,video/*">
+                        </div>
+                        <div class="field">
+                            <label>Publish Date & Time (Optional)</label>
+                            <input id="ai-schedule" type="datetime-local">
+                        </div>
+                    </div>
+                    <button class="btn" id="ai-generate-btn" onclick="generateCaption()">Generate Content</button>
+                    <br><br>
+                    <div class="field">
+                        <label>Generated Content</label>
+                        <textarea id="ai-result" placeholder="Your generated content will appear here..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Reel / Video Script (Optional)</label>
+                        <textarea id="studio-script" placeholder="Add a hook, scene directions, and voiceover for this post..."></textarea>
+                    </div>
+                    <div class="form-grid" style="margin-bottom: 12px;">
+                        <div class="field">
+                            <label>AI Voiceover (Indian Neural Voices)</label>
+                            <select id="ai-voice">
+                                <option value="en-IN-NeerjaNeural">English (Female - Neerja)</option>
+                                <option value="en-IN-PrabhatNeural">English (Male - Prabhat)</option>
+                                <option value="hi-IN-SwaraNeural">Hindi / Hinglish (Female - Swara)</option>
+                                <option value="hi-IN-MadhurNeural">Hindi (Male - Madhur)</option>
+                            </select>
+                        </div>
+                        <div class="field" style="display:flex;align-items:flex-end;">
+                            <button class="btn" id="ai-voice-btn" onclick="generateVoice()">Generate AI Voice</button>
+                        </div>
+                    </div>
+                    <div id="ai-audio-preview"
+                        style="display:none;margin-bottom:14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);">
+                        <audio id="ai-audio-player" controls style="width:100%;margin-bottom:8px;"></audio>
+                        <a id="ai-audio-download" class="btn secondary" href="#" download
+                            style="display:inline-block;text-decoration:none;">Download MP3</a>
+                    </div>
+                    <button class="btn secondary" onclick="copyCaption()">Copy Content</button>
+                    <button class="btn" onclick="addGeneratedPost()">Add to Planner</button>
+                    <button class="btn secondary" id="studio-image-btn" onclick="generateStudioImage()">Generate AI Jewellery Image</button>
+                    <div id="studio-image-preview" style="display:none;margin-top:16px;">
+                        <img class="preview-image" id="studio-image" alt="AI-generated jewellery preview">
+                        <p id="studio-image-status" class="stat-note" style="margin-top:8px;"></p>
+                    </div>
+
+                    <hr style="border:0;border-top:1px solid var(--border);margin:24px 0;">
+                    <div class="section-title">
+                        <h2>AI Manager Work Report &amp; Voice</h2>
+                    </div>
+                    <div class="form-grid" style="margin-bottom: 12px;">
+                        <div class="field">
+                            <label>Report Language</label>
+                            <select id="manager-language">
+                                <option>English</option>
+                                <option>Hindi</option>
+                                <option>Hinglish</option>
+                            </select>
+                        </div>
+                        <div class="field" style="display:flex;align-items:flex-end;">
+                            <button class="btn" id="manager-report-btn" onclick="generateManagerReportAndVoice()">Generate AI Manager Work Report &amp; Voice</button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>AI Manager Summary</label>
+                        <textarea id="manager-report-text" readonly placeholder="Click above to generate a spoken summary of published, scheduled, and failed tasks..."></textarea>
+                    </div>
+                    <div id="manager-audio-preview" style="display:none;margin-bottom:14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);">
+                        <audio id="manager-audio-player" controls style="width:100%;margin-bottom:8px;"></audio>
+                        <a id="manager-audio-download" class="btn secondary" href="#" download style="display:inline-block;text-decoration:none;">Download MP3</a>
+                    </div>
+                    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer;">
+                        <input type="checkbox" id="auto-speak-publish" style="width:auto;">
+                        Auto-speak AI Manager voice alert when a post is published
+                    </label>
+                </div>
+            </section>
+
+            <!-- AI TREND RESEARCHER -->
+            <section class="view" id="researcher">
+                <div class="card">
+                    <div class="section-title">
+                        <h2>AI Trend Researcher &amp; Content Engine</h2>
+                    </div>
+                    <p style="color:var(--muted);font-size:12px;margin-bottom:16px;">
+                        Generate category-specific buyer insights, a short-form video script, a sales caption, and a Gemini photography prompt.
+                    </p>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Jewellery Category</label>
+                            <select id="research-category">
+                                <option>Bridal Gold</option>
+                                <option>Diamond</option>
+                                <option>Daily Wear</option>
+                                <option>Festive</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Publish Platform</label>
+                            <select id="research-platform">
+                                <option>Instagram</option>
+                                <option>Facebook</option>
+                                <option>WhatsApp</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn" id="research-btn" onclick="runTrendResearch()">Research &amp; Generate Content</button>
+                </div>
+                <div class="ai-layout">
+                    <div class="card">
+                        <div class="section-title"><h2>Research &amp; Creative</h2></div>
+                        <div id="research-output" class="research-output">Choose a category and run research to create a content brief.</div>
+                        <div class="field" style="margin-top:16px;">
+                            <label>Sales Caption (editable)</label>
+                            <textarea id="research-caption" placeholder="Generated caption will appear here..."></textarea>
+                        </div>
+                        <div class="field">
+                            <label>Video Script (editable)</label>
+                            <textarea id="research-script" placeholder="Scene-by-scene script will appear here..."></textarea>
+                        </div>
+                        <div class="field">
+                            <label>Luxury Photography Prompt (editable)</label>
+                            <textarea id="research-image-prompt" placeholder="Generated photography prompt will appear here..."></textarea>
+                        </div>
+                        <button class="btn" id="research-image-btn" onclick="generateResearchImage()" disabled>Generate AI Jewellery Image</button>
+                    </div>
+                    <div class="card">
+                        <div class="section-title"><h2>Image Preview</h2></div>
+                        <img class="preview-image" id="research-image" alt="AI-generated jewellery preview" style="display:none;">
+                        <p id="research-image-status" class="research-output">Generated visuals are saved to the Approval Queue.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- APPROVAL QUEUE -->
+            <section class="view" id="approvals">
+                <div class="card">
+                    <div class="section-title">
+                        <h2>AI Content Approval Queue</h2>
+                        <button class="btn secondary" onclick="loadApprovalQueue()">Refresh</button>
+                    </div>
+                    <div id="approval-list"><p class="empty">Loading approval queue...</p></div>
+                </div>
+            </section>
+
+            <!-- PLANNER -->
+            <section class="view" id="planner">
+                <div class="card">
+                    <div class="section-title">
+                        <h2>Weekly Content Planner</h2>
+                        <button class="btn" onclick="openPostForm()">+ Schedule Post</button>
+                    </div>
+                    <div class="week-grid" id="week-grid"></div>
+                </div>
+                <div class="card">
+                    <div class="section-title">
+                        <h2>Scheduled Posts</h2>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Platform</th>
+                                    <th>Content</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="post-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHATSAPP -->
+            <section class="view" id="whatsapp">
+                <div class="card">
+                    <div class="section-title">
+                        <h2>WhatsApp Campaign Manager</h2>
+                    </div>
+                    <p style="color:var(--muted);font-size:12px;margin-bottom:18px">
+                        Prepare promotional messages for customers who have opted in to receive marketing messages.
+                    </p>
+                    <div class="field">
+                        <label>Campaign Name</label>
+                        <input id="campaign-name" placeholder="Example: New Collection Launch">
+                    </div>
+                    <div class="field">
+                        <label>Message</label>
+                        <textarea id="campaign-message" placeholder="Write your promotional message..."></textarea>
+                    </div>
+                    <button class="btn" onclick="createCampaign()">Save Campaign</button>
+                </div>
+                <div class="card">
+                    <div class="section-title">
+                        <h2>Saved Campaigns</h2>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Campaign ID</th>
+                                    <th>Name</th>
+                                    <th>Message</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="campaign-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GROWTH & SALES -->
+            <section class="view" id="growth">
+                <div class="grid">
+                    <div class="card">
+                        <div class="stat-label">Total Organic Reach</div>
+                        <div class="stat-value" id="growth-reach">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Reel / Video Views</div>
+                        <div class="stat-value" id="growth-views">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Link Clicks / Inquiries</div>
+                        <div class="stat-value" id="growth-inquiries">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Social-Attributed Sales</div>
+                        <div class="stat-value" id="growth-sales">₹0</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="section-title">
+                        <h2>Weekly Reach &amp; Sales Conversion</h2>
+                        <button class="btn secondary" onclick="loadGrowthStats()">Refresh</button>
+                    </div>
+                    <div id="growth-chart"></div>
+                    <div style="display:flex;gap:18px;color:var(--muted);font-size:11px;margin-top:8px;">
+                        <span><i style="display:inline-block;width:10px;height:10px;background:var(--gold);margin-right:5px;"></i>Organic reach (bars)</span>
+                        <span><i style="display:inline-block;width:10px;height:10px;background:var(--green);border-radius:50%;margin-right:5px;"></i>Sales conversion trend (line)</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="section-title"><h2>Top-Performing AI Posts</h2></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Post</th><th>Platform</th><th>Reach</th><th>Views</th><th>Inquiries</th><th>Sales</th></tr></thead>
+                            <tbody id="growth-top-posts"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANALYTICS -->
+            <section class="view" id="analytics">
+                <div class="grid">
+                    <div class="card">
+                        <div class="stat-label">Total Revenue</div>
+                        <div class="stat-value" id="analytics-revenue">₹0</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Total Orders</div>
+                        <div class="stat-value" id="analytics-orders">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Average Order Value</div>
+                        <div class="stat-value" id="analytics-average">₹0</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Customer Count</div>
+                        <div class="stat-value" id="analytics-customers">0</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="section-title">
+                        <h2>Business Performance</h2>
+                    </div>
+                    <p style="color:var(--muted);font-size:12px">
+                        This dashboard calculates figures from the orders saved in this browser.
+                    </p>
+                    <br>
+                    <button class="btn" onclick="exportOrders()">Export Orders CSV</button>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="view" id="settings">
+                <div class="card">
+                    <div class="section-title">
+                        <h2>Business Settings</h2>
+                    </div>
+                    <div class="field">
+                        <label>Business Name</label>
+                        <input id="business-name" value="Balaji Jewel Trends">
+                    </div>
+                    <div class="field">
+                        <label>Business Phone</label>
+                        <input id="business-phone" placeholder="Enter business phone">
+                    </div>
+                    <div class="field">
+                        <label>Business Email</label>
+                        <input id="business-email" placeholder="Enter business email">
+                    </div>
+                    <button class="btn" onclick="saveSettings()">Save Settings</button>
+                </div>
+                <div class="card">
+                    <h2 style="font-size:15px;margin-bottom:12px">Data Management</h2>
+                    <p style="font-size:11px;color:var(--muted);margin-bottom:15px">
+                        Clear all locally saved demo data from this browser.
+                    </p>
+                    <button class="btn danger" onclick="resetDemo()">Reset Demo Data</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2 id="modal-title">Add Details</h2>
+                <button class="close" onclick="closeModal()">×</button>
+            </div>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // DATA STORAGE (Flask + MySQL REST APIs)
+
+        let products = [];
+        let customers = [];
+        let orders = [];
+        let posts = [];
+        let campaigns = [];
+        let socialConnections = [];
+        let approvalPosts = [];
+        let latestResearch = null;
+        let growthData = null;
+
+        async function apiFetch(url, options = {}) {
+            const opts = { ...options };
+            if (opts.body && !(opts.body instanceof FormData)) {
+                opts.headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
+                if (typeof opts.body !== "string") {
+                    opts.body = JSON.stringify(opts.body);
+                }
+            }
+            const res = await fetch(url, opts);
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                throw new Error(data.error || `Request failed (${res.status})`);
+            }
+            return data;
+        }
+
+        async function loadAllData() {
+            try {
+                const [p, c, o, po, ca, so] = await Promise.all([
+                    apiFetch("/api/products"),
+                    apiFetch("/api/customers"),
+                    apiFetch("/api/orders"),
+                    apiFetch("/api/posts"),
+                    apiFetch("/api/campaigns"),
+                    apiFetch("/api/social")
+                ]);
+                products = p;
+                customers = c;
+                orders = o;
+                posts = po;
+                campaigns = ca;
+                socialConnections = so;
+                renderAll();
+            } catch (err) {
+                notify("Failed to load data: " + err.message);
+            }
+        }
+
+        async function uploadMediaFile(fileInput) {
+            if (!fileInput || !fileInput.files || !fileInput.files[0]) return "";
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+            const res = await apiFetch("/api/upload-media", { method: "POST", body: formData });
+            return res.url;
+        }
+
+        function saveData() {
+            // Persisted via individual API endpoints
+        }
+
+        function makeId(prefix) {
+            return prefix + "-" + Date.now().toString(36).toUpperCase() + "-" +
+                Math.random().toString(36).slice(2, 6).toUpperCase();
+        }
+
+        function money(value) {
+            return "₹" + Number(value || 0).toLocaleString("en-IN");
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            })[char]);
+        }
+
+        function notify(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.style.display = "block";
+            setTimeout(() => toast.style.display = "none", 2600);
+        }
+
+        function openModal(title, content) {
+            document.getElementById("modal-title").textContent = title;
+            document.getElementById("modal-content").innerHTML = content;
+            document.getElementById("modal").classList.add("show");
+        }
+
+        function closeModal() {
+            document.getElementById("modal").classList.remove("show");
+        }
+
+        document.getElementById("modal").addEventListener("click", (e) => {
+            if (e.target.id === "modal") closeModal();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && document.getElementById("modal").classList.contains("show")) {
+                closeModal();
+            }
+        });
+
+        // NAVIGATION
+
+        document.querySelectorAll(".nav-btn").forEach(button => {
+            button.addEventListener("click", () => {
+                document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+                document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+
+                button.classList.add("active");
+                document.getElementById(button.dataset.view).classList.add("active");
+
+                document.getElementById("page-title").textContent =
+                    button.dataset.title || button.textContent.replace(/^[\p{Emoji}\p{Extended_Pictographic}\uFE0F\u200D\s]+/gu, "").trim();
+
+                renderAll();
+                if (button.dataset.view === "approvals") loadApprovalQueue();
+                if (button.dataset.view === "growth") loadGrowthStats();
+            });
+        });
+
+        // DASHBOARD
+
+        function renderDashboard() {
+            document.getElementById("total-products").textContent = products.length;
+            document.getElementById("total-customers").textContent = customers.length;
+            document.getElementById("total-orders").textContent = orders.length;
+
+            const revenue = orders.reduce((sum, order) => sum + Number(order.total), 0);
+            document.getElementById("total-sales").textContent = money(revenue);
+
+            const recent = [...orders].reverse().slice(0, 5);
+            document.getElementById("dashboard-orders").innerHTML = recent.length
+                ? recent.map(o => `
+      <tr>
+        <td>${escapeHTML(o.id)}</td>
+        <td>${escapeHTML(o.customer)}</td>
+        <td>${money(o.total)}</td>
+        <td><span class="status ${o.status === "Completed" ? "green" : "yellow"}">${escapeHTML(o.status)}</span></td>
+      </tr>`).join("")
+                : `<tr><td colspan="4" class="empty">No orders available</td></tr>`;
+
+            const chart = document.getElementById("sales-chart");
+            const sample = [35, 55, 45, 75, 50, 90, 65];
+            chart.innerHTML = sample.map((v, i) => `
+    <div class="bar-item">
+      <div class="bar" style="height:${v}%"></div>
+      <small>${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][i]}</small>
+    </div>`).join("");
+        }
+
+        // PRODUCTS
+
+        function openProductForm() {
+            openModal("Add New Product", `
+    <form onsubmit="saveProduct(event)">
+      <div class="field"><label>Product Name</label><input id="p-name" required></div>
+      <div class="field"><label>Category</label>
+        <select id="p-category">
+          <option>Necklace</option><option>Earrings</option>
+          <option>Bangles</option><option>Rings</option>
+          <option>Bracelets</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Price</label><input id="p-price" type="number" min="0" required></div>
+        <div class="field"><label>Stock Quantity</label><input id="p-stock" type="number" min="0" required></div>
+      </div>
+      <button class="btn" type="submit">Save Product</button>
+    </form>`);
+        }
+
+        function saveProduct(event) {
+            event.preventDefault();
+            products.push({
+                id: makeId("PRD"),
+                name: document.getElementById("p-name").value.trim(),
+                category: document.getElementById("p-category").value,
+                price: Number(document.getElementById("p-price").value),
+                stock: Number(document.getElementById("p-stock").value)
+            });
+            saveData();
+            closeModal();
+            renderAll();
+            notify("Product added successfully");
+        }
+
+        function renderProducts() {
+            const search = (document.getElementById("product-search")?.value || "").toLowerCase();
+            const list = products.filter(p => p.name.toLowerCase().includes(search));
+
+            document.getElementById("product-list").innerHTML = list.length
+                ? list.map(p => `
+      <tr>
+        <td>${escapeHTML(p.id)}</td>
+        <td>${escapeHTML(p.name)}</td>
+        <td>${escapeHTML(p.category)}</td>
+        <td>${money(p.price)}</td>
+        <td>${p.stock}</td>
+        <td><button class="btn danger" onclick="deleteProduct('${p.id}')">Delete</button></td>
+      </tr>`).join("")
+                : `<tr><td colspan="6" class="empty">No products found</td></tr>`;
+        }
+
+        function deleteProduct(id) {
+            if (!confirm("Delete this product?")) return;
+            products = products.filter(p => p.id !== id);
+            saveData();
+            renderAll();
+            notify("Product deleted");
+        }
+
+        // CUSTOMERS
+
+        function openCustomerForm() {
+            openModal("Add New Customer", `
+    <form onsubmit="saveCustomer(event)">
+      <div class="field"><label>Full Name</label><input id="c-name" required></div>
+      <div class="field"><label>WhatsApp Number</label><input id="c-phone" type="tel" placeholder="+91XXXXXXXXXX" required></div>
+      <div class="field"><label>Date of Birth</label><input id="c-dob" type="date"></div>
+      <div class="field">
+        <label><input id="c-consent" type="checkbox" style="width:auto"> Customer agrees to receive WhatsApp marketing messages</label>
+      </div>
+      <button class="btn" type="submit">Save Customer</button>
+    </form>`);
+        }
+
+        function saveCustomer(event) {
+            event.preventDefault();
+            const phone = document.getElementById("c-phone").value.trim();
+            if (!/^\+?[0-9]{10,15}$/.test(phone)) {
+                notify("Enter a valid phone number");
+                return;
+            }
+
+            customers.push({
+                id: makeId("CUS"),
+                name: document.getElementById("c-name").value.trim(),
+                phone,
+                dob: document.getElementById("c-dob").value,
+                consent: document.getElementById("c-consent").checked
+            });
+
+            saveData();
+            closeModal();
+            renderAll();
+            notify("Customer added successfully");
+        }
+
+        function renderCustomers() {
+            const search = (document.getElementById("customer-search")?.value || "").toLowerCase();
+            const list = customers.filter(c =>
+                c.name.toLowerCase().includes(search) || c.phone.includes(search)
+            );
+
+            document.getElementById("customer-list").innerHTML = list.length
+                ? list.map(c => `
+      <tr>
+        <td>${escapeHTML(c.id)}</td>
+        <td>${escapeHTML(c.name)}</td>
+        <td>${escapeHTML(c.phone)}</td>
+        <td>${escapeHTML(c.dob || "Not provided")}</td>
+        <td><span class="status ${c.consent ? "green" : "red"}">${c.consent ? "Opted In" : "No Consent"}</span></td>
+        <td><button class="btn danger" onclick="deleteCustomer('${c.id}')">Delete</button></td>
+      </tr>`).join("")
+                : `<tr><td colspan="6" class="empty">No customers found</td></tr>`;
+        }
+
+        function deleteCustomer(id) {
+            if (!confirm("Delete this customer?")) return;
+            customers = customers.filter(c => c.id !== id);
+            saveData();
+            renderAll();
+            notify("Customer deleted");
+        }
+
+        // ORDERS
+
+        function openOrderForm() {
+            if (!customers.length || !products.length) {
+                notify("Add at least one customer and one product first");
+                return;
+            }
+
+            openModal("Create New Order", `
+    <form onsubmit="saveOrder(event)">
+      <div class="field">
+        <label>Select Customer</label>
+        <select id="o-customer" required>
+          ${customers.map(c => `<option value="${escapeHTML(c.id)}">${escapeHTML(c.name)}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field">
+        <label>Select Product</label>
+        <select id="o-product" required onchange="updateOrderPrice()">
+          ${products.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)} - ${money(p.price)} (Stock: ${p.stock})</option>`).join("")}
+        </select>
+      </div>
+      <div class="field"><label>Quantity</label><input id="o-quantity" type="number" min="1" value="1" required oninput="updateOrderPrice()"></div>
+      <p id="order-price" style="margin:12px 0;color:var(--gold)">Total: ₹0</p>
+      <button class="btn" type="submit">Create Order</button>
+    </form>`);
+            updateOrderPrice();
+        }
+
+        function updateOrderPrice() {
+            const product = products.find(p => String(p.id) === String(document.getElementById("o-product")?.value));
+            const rawQty = Number(document.getElementById("o-quantity")?.value);
+            const quantity = Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 0;
+            const total = product ? (Number(product.price) || 0) * quantity : 0;
+            const target = document.getElementById("order-price");
+            if (target) target.textContent = "Total: " + money(total);
+        }
+
+        function saveOrder(event) {
+            event.preventDefault();
+
+            const customer = customers.find(c => c.id === document.getElementById("o-customer").value);
+            const product = products.find(p => p.id === document.getElementById("o-product").value);
+            const quantity = Number(document.getElementById("o-quantity").value);
+
+            if (!customer || !product || quantity < 1 || quantity > product.stock) {
+                notify("Check product stock and quantity");
+                return;
+            }
+
+            product.stock -= quantity;
+
+            orders.push({
+                id: makeId("BJT"),
+                customer: customer.name,
+                customerId: customer.id,
+                product: product.name,
+                productId: product.id,
+                quantity,
+                total: product.price * quantity,
+                date: new Date().toISOString().slice(0, 10),
+                status: "Pending"
+            });
+
+            saveData();
+            closeModal();
+            renderAll();
+            notify("Order created successfully");
+        }
+
+        function renderOrders() {
+            document.getElementById("order-list").innerHTML = orders.length
+                ? [...orders].reverse().map(o => `
+      <tr>
+        <td>${escapeHTML(o.id)}</td>
+        <td>${escapeHTML(o.customer)}</td>
+        <td>${escapeHTML(o.product)}</td>
+        <td>${o.quantity}</td>
+        <td>${money(o.total)}</td>
+        <td>${escapeHTML(o.date)}</td>
+        <td><span class="status ${o.status === "Completed" ? "green" : "yellow"}">${escapeHTML(o.status)}</span></td>
+        <td>
+          <select onchange="updateOrderStatus('${o.id}',this.value)">
+            ${["Pending", "Accepted", "Processing", "Completed", "Cancelled"].map(s =>
+                    `<option ${o.status === s ? "selected" : ""}>${s}</option>`
+                ).join("")}
+          </select>
+        </td>
+      </tr>`).join("")
+                : `<tr><td colspan="8" class="empty">No orders available</td></tr>`;
+        }
+
+        function updateOrderStatus(id, status) {
+            const order = orders.find(o => o.id === id);
+            if (!order) return;
+            order.status = status;
+            saveData();
+            renderAll();
+            notify("Order status updated");
+        }
+
+        // SOCIAL MEDIA
+
+        const platforms = [
+            { name: "Instagram", detail: "Photos, reels and stories" },
+            { name: "Facebook", detail: "Business page and posts" },
+            { name: "WhatsApp Business", detail: "Customer communication" },
+            { name: "YouTube", detail: "Videos and Shorts" },
+            { name: "LinkedIn", detail: "Business updates" }
+        ];
+
+        function renderSocial() {
+            document.getElementById("social-list").innerHTML = platforms.map(p => {
+                const connected = socialConnections.includes(p.name);
+                return `
+      <div class="social-card">
+        <h3>${escapeHTML(p.name)}</h3>
+        <p>${escapeHTML(p.detail)}</p>
+        <p><span class="status ${connected ? "green" : "yellow"}">${connected ? "Demo Connected" : "Not Connected"}</span></p>
+        <button class="btn ${connected ? "secondary" : ""}" onclick="toggleSocial('${p.name}')">
+          ${connected ? "Disconnect Demo" : "Connect Demo"}
+        </button>
+      </div>`;
+            }).join("");
+        }
+
+        function toggleSocial(name) {
+            if (socialConnections.includes(name)) {
+                socialConnections = socialConnections.filter(x => x !== name);
+            } else {
+                socialConnections.push(name);
+            }
+            saveData();
+            renderSocial();
+            notify("Demo connection status updated");
+        }
+
+        // AI CONTENT STUDIO
+
+        async function generateCaption() {
+            const product = document.getElementById("ai-product").value.trim();
+            const description = document.getElementById("ai-description").value.trim();
+            const content_type = document.getElementById("ai-type").value;
+            const language = document.getElementById("ai-language").value;
+            const provider = document.getElementById("ai-engine")?.value || "auto";
+
+            if (!product) {
+                notify("Enter a product name first");
+                return;
+            }
+
+            const btn = document.getElementById("ai-generate-btn");
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "Generating...";
+            }
+
+            try {
+                const res = await apiFetch("/api/generate-post", {
+                    method: "POST",
+                    body: { product, description, content_type, language, provider }
+                });
+                document.getElementById("ai-result").value = res.content || "";
+                notify(`AI content generated (${res.provider || "ai"})`);
+            } catch (err) {
+                notify("AI error: " + err.message);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = "Generate Content";
+                }
+            }
+        }
+
+        async function runTrendResearch() {
+            const category = document.getElementById("research-category").value;
+            const button = document.getElementById("research-btn");
+            button.disabled = true;
+            button.textContent = "Researching...";
+            document.getElementById("research-output").textContent = "Generating category insights and creative...";
+            document.getElementById("research-image-btn").disabled = true;
+            try {
+                const result = await apiFetch("/api/ai-researcher", {
+                    method: "POST",
+                    body: { category }
+                });
+                latestResearch = { ...result, category };
+                document.getElementById("research-caption").value = result.caption || "";
+                document.getElementById("research-script").value =
+                    `${result.reel_script?.hook_3_seconds || ""}\n\n${(result.reel_script?.scenes || [])
+                        .map(scene => `${scene.time}: ${scene.visual}\nVoiceover: ${scene.voiceover}`).join("\n\n")}\n\nFull voiceover:\n${result.reel_script?.voiceover || ""}`;
+                document.getElementById("research-image-prompt").value = result.image_prompt || "";
+                const insights = (result.buyer_psychology || []).map(item => `• ${item}`).join("\n");
+                const sources = (result.sources || []).map(source =>
+                    `• ${source.title || "Research source"}: ${source.url || ""}`).join("\n");
+                document.getElementById("research-output").textContent =
+                    `Buyer psychology\n${insights}\n\n3-second hook\n${result.reel_script?.hook_3_seconds || ""}${sources ? `\n\nRecent sources\n${sources}` : ""}`;
+                document.getElementById("research-image-btn").disabled = !result.image_prompt;
+                document.getElementById("research-image").style.display = "none";
+                document.getElementById("research-image-status").textContent = "Research ready. Generate an image to add the draft to approvals.";
+                notify("AI trend research is ready");
+            } catch (err) {
+                document.getElementById("research-output").textContent = `Research failed: ${err.message}`;
+                notify("Research failed: " + err.message);
+            } finally {
+                button.disabled = false;
+                button.textContent = "Research & Generate Content";
+            }
+        }
+
+        async function generateResearchImage() {
+            if (!latestResearch) return notify("Run trend research first");
+            const button = document.getElementById("research-image-btn");
+            button.disabled = true;
+            button.textContent = "Generating image...";
+            document.getElementById("research-image-status").textContent = "Generating and saving your pending approval draft...";
+            try {
+                const post = await apiFetch("/api/generate-image", {
+                    method: "POST",
+                    body: {
+                        category: latestResearch.category,
+                        title: `${latestResearch.category} AI Campaign`,
+                        caption: document.getElementById("research-caption").value.trim(),
+                        video_script: document.getElementById("research-script").value.trim(),
+                        image_prompt: document.getElementById("research-image-prompt").value.trim(),
+                        platform: document.getElementById("research-platform").value
+                    }
+                });
+                const image = document.getElementById("research-image");
+                image.src = post.image_url;
+                image.style.display = "block";
+                document.getElementById("research-image-status").textContent = `Saved as pending approval · Post #${post.id}`;
+                approvalPosts.unshift(post);
+                renderApprovalQueue();
+                notify("AI image generated and added to Approval Queue");
+            } catch (err) {
+                document.getElementById("research-image-status").textContent = `Image generation failed: ${err.message}`;
+                notify("Image generation failed: " + err.message);
+            } finally {
+                button.disabled = false;
+                button.textContent = "Generate AI Jewellery Image";
+            }
+        }
+
+        async function generateStudioImage() {
+            const product = document.getElementById("ai-product").value.trim();
+            const caption = document.getElementById("ai-result").value.trim();
+            if (!product || !caption) return notify("Generate a product name and caption first");
+            const button = document.getElementById("studio-image-btn");
+            button.disabled = true;
+            button.textContent = "Generating image...";
+            try {
+                const post = await apiFetch("/api/generate-image", {
+                    method: "POST",
+                    body: {
+                        title: product,
+                        category: "AI Content Studio",
+                        caption,
+                        video_script: document.getElementById("studio-script").value.trim(),
+                        image_prompt: `Create a luxury product photograph for ${product}. Product details: ${document.getElementById("ai-description").value.trim() || "fine Indian jewellery"}. ${caption}. Photorealistic premium Indian jewellery editorial, accurate gold and gemstone materials, elegant studio lighting, refined neutral background, sharp product focus, no text, no watermark.`,
+                        platform: document.getElementById("ai-type").value.includes("Facebook") ? "Facebook" : "Instagram"
+                    }
+                });
+                document.getElementById("studio-image").src = post.image_url;
+                document.getElementById("studio-image-preview").style.display = "block";
+                document.getElementById("studio-image-status").textContent = `Saved as pending approval · Post #${post.id}`;
+                approvalPosts.unshift(post);
+                renderApprovalQueue();
+                notify("AI image generated and added to Approval Queue");
+            } catch (err) {
+                notify("Image generation failed: " + err.message);
+            } finally {
+                button.disabled = false;
+                button.textContent = "Generate AI Jewellery Image";
+            }
+        }
+
+        async function loadApprovalQueue() {
+            const list = document.getElementById("approval-list");
+            if (list) list.innerHTML = `<p class="empty">Loading approval queue...</p>`;
+            try {
+                approvalPosts = await apiFetch("/api/approval-queue");
+                renderApprovalQueue();
+            } catch (err) {
+                if (list) list.innerHTML = `<p class="empty">Could not load approval queue: ${escapeHTML(err.message)}</p>`;
+                notify("Approval queue unavailable: " + err.message);
+            }
+        }
+
+        function renderApprovalQueue() {
+            const list = document.getElementById("approval-list");
+            if (!list) return;
+            list.innerHTML = approvalPosts.length ? approvalPosts.map(post => `
+                <article class="card approval-card">
+                    <div>
+                        <img class="preview-image" src="${escapeHTML(post.image_url || post.media_url || "")}" alt="Generated image for ${escapeHTML(post.title)}">
+                        <p style="font-size:11px;color:var(--muted);margin-top:8px;">${escapeHTML(post.title)} · #${escapeHTML(post.id)} · ${escapeHTML(post.created_at || "Just now")}</p>
+                    </div>
+                    <div>
+                        <div class="form-grid">
+                            <div class="field"><label>Platform</label><select id="approval-platform-${post.id}">
+                                ${["Instagram", "Facebook", "WhatsApp"].map(platform => `<option ${post.platform === platform ? "selected" : ""}>${platform}</option>`).join("")}
+                            </select></div>
+                            <div class="field"><label>Status</label><p><span class="status yellow">${escapeHTML(post.status)}</span></p></div>
+                        </div>
+                        <div class="field"><label>Caption</label><textarea id="approval-caption-${post.id}">${escapeHTML(post.caption || "")}</textarea></div>
+                        <div class="field"><label>Video Script</label><textarea id="approval-script-${post.id}">${escapeHTML(post.video_script || "")}</textarea></div>
+                        <button class="btn success" onclick="approveAndPublish(${Number(post.id)})">Approve &amp; Auto-Publish</button>
+                    </div>
+                </article>`).join("") : `<p class="empty">No posts are waiting for approval.</p>`;
+        }
+
+        async function approveAndPublish(id) {
+            const caption = document.getElementById(`approval-caption-${id}`)?.value.trim();
+            const video_script = document.getElementById(`approval-script-${id}`)?.value.trim() || "";
+            const platform = document.getElementById(`approval-platform-${id}`)?.value;
+            if (!caption) return notify("Caption cannot be empty");
+            if (!confirm(`Approve and publish this post to ${platform}?`)) return;
+            try {
+                notify("Approving and publishing...");
+                const result = await apiFetch(`/api/posts/${id}/approve-and-publish`, {
+                    method: "POST",
+                    body: { caption, video_script, platform }
+                });
+                approvalPosts = approvalPosts.filter(post => Number(post.id) !== Number(id));
+                renderApprovalQueue();
+                const alert = `Post #${id} published to ${result.platform}.`;
+                notify(alert);
+                if (document.getElementById("auto-speak-publish")?.checked) speakAlertText(alert);
+            } catch (err) {
+                await loadApprovalQueue();
+                notify("Approve & publish failed: " + err.message);
+            }
+        }
+
+        async function loadGrowthStats() {
+            const chart = document.getElementById("growth-chart");
+            if (chart) chart.innerHTML = `<p class="empty">Loading growth metrics...</p>`;
+            try {
+                growthData = await apiFetch("/api/growth-stats");
+                renderGrowthStats();
+            } catch (err) {
+                if (chart) chart.innerHTML = `<p class="empty">Could not load growth metrics: ${escapeHTML(err.message)}</p>`;
+                notify("Growth metrics unavailable: " + err.message);
+            }
+        }
+
+        function renderGrowthStats() {
+            if (!growthData) return;
+            const totals = growthData.totals || {};
+            document.getElementById("growth-reach").textContent = Number(totals.total_reach || 0).toLocaleString("en-IN");
+            document.getElementById("growth-views").textContent = Number(totals.total_views || 0).toLocaleString("en-IN");
+            document.getElementById("growth-inquiries").textContent = Number(totals.total_inquiries || 0).toLocaleString("en-IN");
+            document.getElementById("growth-sales").textContent = money(totals.total_sales);
+
+            const weekly = growthData.weekly || [];
+            const chart = document.getElementById("growth-chart");
+            if (!weekly.length) {
+                chart.innerHTML = `<p class="empty">No weekly post metrics recorded yet. Update reach, views, inquiries, and sales in MySQL to see trends.</p>`;
+            } else {
+                const width = 800, height = 220, left = 42, right = 18, top = 14, bottom = 38;
+                const plotHeight = height - top - bottom;
+                const maxReach = Math.max(...weekly.map(item => Number(item.reach) || 0), 1);
+                const maxSales = Math.max(...weekly.map(item => Number(item.sales) || 0), 1);
+                const step = (width - left - right) / weekly.length;
+                const points = weekly.map((item, index) => {
+                    const x = left + step * index + step / 2;
+                    const y = top + plotHeight - ((Number(item.sales) || 0) / maxSales) * plotHeight;
+                    return `${x},${y}`;
+                }).join(" ");
+                const bars = weekly.map((item, index) => {
+                    const barHeight = ((Number(item.reach) || 0) / maxReach) * plotHeight;
+                    const x = left + step * index + step * .25;
+                    return `<g><title>${escapeHTML(item.week)} · Reach ${Number(item.reach).toLocaleString("en-IN")} · Sales ${money(item.sales)}</title><rect x="${x}" y="${top + plotHeight - barHeight}" width="${step * .5}" height="${barHeight}" rx="4" fill="#d8ad55"/><text x="${x + step * .25}" y="${height - 12}" text-anchor="middle" fill="#9ba8bd" font-size="10">${escapeHTML(item.week)}</text></g>`;
+                }).join("");
+                chart.innerHTML = `<svg class="growth-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Weekly organic reach bars and sales conversion trend line"><line x1="${left}" y1="${top + plotHeight}" x2="${width - right}" y2="${top + plotHeight}" stroke="#293650"/><text x="4" y="${top + 8}" fill="#9ba8bd" font-size="10">Reach</text><text x="${width - 35}" y="${top + 8}" fill="#9ba8bd" font-size="10">Sales</text>${bars}<polyline points="${points}" fill="none" stroke="#31c48d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${weekly.map((item, index) => { const x = left + step * index + step / 2; const y = top + plotHeight - ((Number(item.sales) || 0) / maxSales) * plotHeight; return `<circle cx="${x}" cy="${y}" r="4" fill="#31c48d"><title>${escapeHTML(item.week)} · ${money(item.sales)} sales</title></circle>`; }).join("")}</svg>`;
+            }
+            document.getElementById("growth-top-posts").innerHTML = (growthData.top_posts || []).length
+                ? growthData.top_posts.map(post => `<tr><td>${escapeHTML(post.title)}</td><td>${escapeHTML(post.platform)}</td><td>${Number(post.reach || 0).toLocaleString("en-IN")}</td><td>${Number(post.views || 0).toLocaleString("en-IN")}</td><td>${Number(post.inquiries || 0).toLocaleString("en-IN")}</td><td>${money(post.sales_generated)}</td></tr>`).join("")
+                : `<tr><td colspan="6" class="empty">No AI posts recorded yet</td></tr>`;
+        }
+
+        function copyCaption() {
+            const value = document.getElementById("ai-result").value;
+            if (!value) return notify("No content to copy");
+            navigator.clipboard.writeText(value)
+                .then(() => notify("Content copied"))
+                .catch(() => notify("Copy is not available in this browser"));
+        }
+
+        async function generateManagerReportAndVoice() {
+            const language = document.getElementById("manager-language").value;
+            const voice = document.getElementById("ai-voice").value;
+            const provider = document.getElementById("ai-engine")?.value || "auto";
+            const btn = document.getElementById("manager-report-btn");
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "Generating Report & Voice...";
+            }
+            try {
+                const res = await apiFetch("/api/generate-voice", {
+                    method: "POST",
+                    body: { mode: "report", language, voice, provider }
+                });
+                document.getElementById("manager-report-text").value = res.report || "";
+                const preview = document.getElementById("manager-audio-preview");
+                const player = document.getElementById("manager-audio-player");
+                const dl = document.getElementById("manager-audio-download");
+                player.src = res.audio_url;
+                dl.href = res.download_url || res.audio_url;
+                dl.download = res.filename || "ai_manager_report.mp3";
+                preview.style.display = "block";
+                player.play().catch(() => {});
+                notify("AI Manager work report ready!");
+            } catch (err) {
+                notify("Manager report error: " + err.message);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = "Generate AI Manager Work Report & Voice";
+                }
+            }
+        }
+
+        async function speakAlertText(text) {
+            try {
+                const voice = document.getElementById("ai-voice")?.value || "en-IN-NeerjaNeural";
+                const res = await apiFetch("/api/generate-voice", {
+                    method: "POST",
+                    body: { text, voice }
+                });
+                const audio = new Audio(res.audio_url);
+                audio.play().catch(() => {});
+            } catch (err) {
+                console.warn("Auto-speak alert failed:", err);
+            }
+        }
+
+        async function generateVoice() {
+            const text = document.getElementById("ai-result").value.trim();
+            if (!text) return notify("Generate or enter content first");
+
+            const voice = document.getElementById("ai-voice").value;
+            const btn = document.getElementById("ai-voice-btn");
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "Generating Voice...";
+            }
+
+            try {
+                const res = await apiFetch("/api/generate-voice", {
+                    method: "POST",
+                    body: { text, voice }
+                });
+                const preview = document.getElementById("ai-audio-preview");
+                const player = document.getElementById("ai-audio-player");
+                const dl = document.getElementById("ai-audio-download");
+                player.src = res.audio_url;
+                dl.href = res.download_url || res.audio_url;
+                dl.download = res.filename || "balaji_voiceover.mp3";
+                preview.style.display = "block";
+                player.play().catch(() => { });
+                notify("AI voiceover ready!");
+            } catch (err) {
+                notify("Voice error: " + err.message);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = "Generate AI Voice";
+                }
+            }
+        }
+
+        async function addGeneratedPost() {
+            const caption = document.getElementById("ai-result").value.trim();
+            if (!caption) return notify("Generate content first");
+
+            const typeVal = document.getElementById("ai-type").value;
+            const platform = typeVal.includes("Facebook") ? "Facebook"
+                : typeVal.includes("WhatsApp") ? "WhatsApp" : "Instagram";
+            const scheduledAt = document.getElementById("ai-schedule").value || null;
+            const title = document.getElementById("ai-product").value.trim() || typeVal;
+
+            try {
+                const mediaUrl = await uploadMediaFile(document.getElementById("ai-media"));
+                const created = await apiFetch("/api/posts", {
+                    method: "POST",
+                    body: {
+                        platform,
+                        title,
+                        caption,
+                        media_url: mediaUrl,
+                        scheduled_at: scheduledAt,
+                        status: scheduledAt ? "Approved" : "Draft"
+                    }
+                });
+                posts.unshift(created);
+                renderAll();
+                notify("Content added to planner");
+            } catch (err) {
+                notify("Failed to add post: " + err.message);
+            }
+        }
+
+        // WEEKLY PLANNER
+
+        function openPostForm() {
+            const now = new Date();
+            const pad = n => String(n).padStart(2, "0");
+            const defaultDt = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+            openModal("Schedule a Post", `
+    <form onsubmit="savePost(event)">
+      <div class="field"><label>Publish Date & Time</label><input id="post-date" type="datetime-local" value="${defaultDt}" required></div>
+      <div class="field">
+        <label>Platform</label>
+        <select id="post-platform">
+          <option>Instagram</option><option>Facebook</option>
+          <option>WhatsApp</option>
+        </select>
+      </div>
+      <div class="field"><label>Title</label><input id="post-title" placeholder="e.g. Bridal Gold Collection" required></div>
+      <div class="field"><label>Jewellery Image / Video</label><input id="post-media" type="file" accept="image/*,video/*"></div>
+      <div class="field"><label>Post Content</label><textarea id="post-content" required></textarea></div>
+      <button class="btn" type="submit">Save Post</button>
+    </form>`);
+        }
+
+        async function savePost(event) {
+            event.preventDefault();
+            const title = document.getElementById("post-title").value.trim();
+            const caption = document.getElementById("post-content").value.trim();
+            if (!title || !caption) {
+                notify("Title and post content cannot be empty");
+                return;
+            }
+            try {
+                const mediaUrl = await uploadMediaFile(document.getElementById("post-media"));
+                const scheduledAt = document.getElementById("post-date").value || null;
+                const created = await apiFetch("/api/posts", {
+                    method: "POST",
+                    body: {
+                        platform: document.getElementById("post-platform").value,
+                        title,
+                        caption,
+                        media_url: mediaUrl,
+                        scheduled_at: scheduledAt,
+                        status: scheduledAt ? "Approved" : "Draft"
+                    }
+                });
+                posts.unshift(created);
+                closeModal();
+                renderAll();
+                notify("Post scheduled successfully");
+            } catch (err) {
+                notify("Failed to save post: " + err.message);
+            }
+        }
+
+        function renderPlanner() {
+            const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+            document.getElementById("week-grid").innerHTML = days.map((day, index) => {
+                const count = posts.filter(p => {
+                    const dt = p.scheduled_at || p.created_at;
+                    if (!dt) return false;
+                    const parsed = new Date(String(dt).replace(" ", "T"));
+                    return !Number.isNaN(parsed.getTime()) && parsed.getDay() === (index + 1) % 7;
+                }).length;
+                return `<div class="day"><strong>${day}</strong><span>${count} scheduled post(s)</span></div>`;
+            }).join("");
+
+            document.getElementById("post-list").innerHTML = posts.length
+                ? posts.map(p => {
+                    const statusClass = (p.status === "Published" || p.status === "Approved") ? "green" : p.status === "Failed" ? "red" : "yellow";
+                    const errTooltip = p.error_message ? `title="${escapeHTML(p.error_message)}"` : "";
+                    const displayDate = p.scheduled_at || p.created_at || "-";
+                    const displayText = (p.caption || p.content || "").slice(0, 55);
+                    return `
+      <tr>
+        <td>${escapeHTML(displayDate)}</td>
+        <td>${escapeHTML(p.platform)}</td>
+        <td>${escapeHTML(displayText)}</td>
+        <td><span class="status ${statusClass}" ${errTooltip}>${escapeHTML(p.status)}${p.error_message ? " ⓘ" : ""}</span></td>
+        <td>
+          ${p.status !== "Published" ? `<button class="btn" onclick="publishPostNow(${p.id})">Publish Now</button>` : ""}
+          ${p.status === "Draft" ? `<button class="btn success" onclick="approvePost(${p.id})">Approve</button>` : ""}
+          <button class="btn danger" onclick="deletePost(${p.id})">Delete</button>
+        </td>
+      </tr>`;
+                }).join("")
+                : `<tr><td colspan="5" class="empty">No scheduled posts</td></tr>`;
+        }
+
+        async function approvePost(id) {
+            try {
+                const updated = await apiFetch(`/api/posts/${id}`, {
+                    method: "PUT",
+                    body: { status: "Approved" }
+                });
+                const idx = posts.findIndex(p => p.id === id);
+                if (idx !== -1) posts[idx] = updated;
+                renderAll();
+                notify("Post approved for auto-publishing");
+            } catch (err) {
+                notify("Approve failed: " + err.message);
+            }
+        }
+
+        async function publishPostNow(id) {
+            try {
+                notify("Publishing post...");
+                const updated = await apiFetch(`/api/posts/${id}/publish`, { method: "POST" });
+                const idx = posts.findIndex(p => p.id === id);
+                if (idx !== -1) posts[idx] = updated;
+                renderAll();
+                notify("Post published successfully!");
+            } catch (err) {
+                await loadAllData();
+                notify("Publish failed: " + err.message);
+            }
+        }
+
+        async function deletePost(id) {
+            try {
+                await apiFetch(`/api/posts/${id}`, { method: "DELETE" });
+                posts = posts.filter(p => p.id !== id);
+                renderAll();
+                notify("Post deleted");
+            } catch (err) {
+                notify("Delete failed: " + err.message);
+            }
+        }
+
+        // WHATSAPP CAMPAIGNS
+
+        function createCampaign() {
+            const name = document.getElementById("campaign-name").value.trim();
+            const message = document.getElementById("campaign-message").value.trim();
+
+            if (!name || !message) return notify("Enter campaign name and message");
+
+            campaigns.push({
+                id: makeId("CMP"),
+                name,
+                message,
+                date: new Date().toISOString().slice(0, 10)
+            });
+
+            document.getElementById("campaign-name").value = "";
+            document.getElementById("campaign-message").value = "";
+
+            saveData();
+            renderCampaigns();
+            notify("Campaign saved as a draft");
+        }
+
+        function renderCampaigns() {
+            document.getElementById("campaign-list").innerHTML = campaigns.length
+                ? [...campaigns].reverse().map(c => `
+      <tr>
+        <td>${escapeHTML(c.id)}</td>
+        <td>${escapeHTML(c.name)}</td>
+        <td>${escapeHTML(c.message.slice(0, 70))}</td>
+        <td>${escapeHTML(c.date)}</td>
+      </tr>`).join("")
+                : `<tr><td colspan="4" class="empty">No campaigns available</td></tr>`;
+        }
+
+        // ANALYTICS
+
+        function renderAnalytics() {
+            const revenue = orders.reduce((sum, o) => sum + Number(o.total), 0);
+            document.getElementById("analytics-revenue").textContent = money(revenue);
+            document.getElementById("analytics-orders").textContent = orders.length;
+            document.getElementById("analytics-customers").textContent = customers.length;
+
+            const average = orders.length ? revenue / orders.length : 0;
+            document.getElementById("analytics-average").textContent = money(average);
+        }
+
+        function exportOrders() {
+            if (!orders.length) return notify("No orders available to export");
+
+            const rows = [
+                ["Order ID", "Customer", "Product", "Quantity", "Total", "Date", "Status"],
+                ...orders.map(o => [o.id, o.customer, o.product, o.quantity, o.total, o.date, o.status])
+            ];
+
+            const csv = rows.map(row =>
+                row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(",")
+            ).join("\n");
+
+            const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Balaji-Jewel-Trends-Orders.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+            notify("Orders exported");
+        }
+
+        // SETTINGS
+
+        async function saveSettings() {
+            const settings = {
+                name: document.getElementById("business-name").value,
+                phone: document.getElementById("business-phone").value,
+                email: document.getElementById("business-email").value
+            };
+            try {
+                await apiFetch("/api/settings", { method: "POST", body: settings });
+                notify("Settings saved");
+            } catch (err) {
+                notify("Failed to save settings: " + err.message);
+            }
+        }
+
+        async function loadSettings() {
+            try {
+                const settings = await apiFetch("/api/settings");
+                if (settings.name) document.getElementById("business-name").value = settings.name;
+                if (settings.phone) document.getElementById("business-phone").value = settings.phone;
+                if (settings.email) document.getElementById("business-email").value = settings.email;
+            } catch (err) {
+                console.warn("Could not load settings:", err);
+            }
+        }
+
+        function resetDemo() {
+            if (!confirm("Are you sure you want to delete all demo data?")) return;
+
+            ["bjt_products", "bjt_customers", "bjt_orders", "bjt_posts", "bjt_campaigns", "bjt_social", "bjt_settings"]
+                .forEach(key => localStorage.removeItem(key));
+
+            products = [];
+            customers = [];
+            orders = [];
+            posts = [];
+            campaigns = [];
+            socialConnections = [];
+
+            loadSettings();
+            renderAll();
+            notify("Demo data cleared");
+        }
+
+        // RENDER EVERYTHING
+
+        function renderAll() {
+            renderDashboard();
+            renderProducts();
+            renderCustomers();
+            renderOrders();
+            renderSocial();
+            renderPlanner();
+            renderCampaigns();
+            renderAnalytics();
+        }
+
+        loadSettings();
+        loadAllData();
+
+        let lastNotifId = 0;
+
+        async function loadNotifications(showToastForNew = false) {
+            try {
+                const data = await apiFetch("/api/notifications");
+                const items = data.notifications || [];
+                const unread = data.unread_count || 0;
+                const countEl = document.getElementById("notif-count");
+                if (countEl) countEl.textContent = unread;
+
+                if (items.length > 0) {
+                    const newest = items[0];
+                    if (showToastForNew && lastNotifId > 0 && newest.id > lastNotifId) {
+                        notify(newest.message);
+                        if (document.getElementById("auto-speak-publish")?.checked) {
+                            speakAlertText(newest.message);
+                        }
+                    }
+                    lastNotifId = Math.max(lastNotifId, newest.id);
+                }
+
+                const listEl = document.getElementById("notif-list");
+                if (listEl) {
+                    listEl.innerHTML = items.length
+                        ? items.map(n => `
+                            <div style="padding:8px 0;border-bottom:1px solid var(--border);${n.is_read ? "opacity:0.7;" : "color:var(--text);"}">
+                                <div style="font-weight:600;color:${n.status === "Published" ? "var(--green)" : "var(--red)"};">${escapeHTML(n.platform)} • ${escapeHTML(n.status)}</div>
+                                <div style="margin-top:3px;">${escapeHTML(n.message)}</div>
+                            </div>`).join("")
+                        : "No notifications yet";
+                }
+            } catch (err) {
+                console.warn("Notifications fetch failed:", err);
+            }
+        }
+
+        function toggleNotificationsPanel() {
+            const panel = document.getElementById("notif-panel");
+            if (!panel) return;
+            panel.style.display = panel.style.display === "none" ? "block" : "none";
+        }
+
+        async function markNotificationsRead() {
+            try {
+                await apiFetch("/api/notifications/read", { method: "POST" });
+                await loadNotifications(false);
+            } catch (err) {
+                notify("Failed to mark read: " + err.message);
+            }
+        }
+
+        loadNotifications(false);
+        setInterval(() => loadNotifications(true), 30000);
+
+    </script>
+</body>
+
+</html>
